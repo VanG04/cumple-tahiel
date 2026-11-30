@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>¡Tahiel cumple 10 años! - Invitación VIP River & Pileta</title>
+  <style>
+    :root {
+      --river-red: #D71920;
+      --river-dark-red: #991116;
+      --river-black: #0f1014;
+      --river-card: #181a20;
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --pool-blue: #0284c7;
+      --pool-light: #38bdf8;
+      --pitch-green: #166534;
+      --pitch-light: #15803d;
+      --whatsapp: #16a34a;
+      --text-main: #ffffff;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1f1216 0%, #0b0c10 65%, #07080a 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    /* Banda diagonal estilo River Plate */
+    .river-sash {
+      background: linear-gradient(135deg, #ffffff 0%, #ffffff 38%, var(--river-red) 38.5%, var(--river-red) 61.5%, #ffffff 62%, #ffffff 100%);
+    }
+
+    /* Barra superior */
+    .top-bar {
+      width: 100%;
+      max-width: 480px;
+      padding: 12px 16px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 20;
+    }
+
+    .vip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .dot-live {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--river-red);
+      box-shadow: 0 0 8px var(--river-red);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-pill {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-pill:active {
+      transform: scale(0.95);
+    }
+
+    .btn-pill.upload-highlight {
+      background: rgba(215, 25, 32, 0.25);
+      border-color: rgba(215, 25, 32, 0.7);
+      color: #fecaca;
+    }
+
+    /* Contenedor principal */
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      padding: 8px 16px 32px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.45s ease forwards;
+    }
+
+    /* ========================================= */
+    /* PANTALLA 1: MINIJUEGO PENAL A TAHIEL      */
+    /* ========================================= */
+    .game-screen {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .header-card {
+      background: var(--river-card);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .sash-strip {
+      height: 8px;
+      width: 100%;
+    }
+
+    .header-content {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-badge {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 15px;
+      overflow: hidden;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .dorsal-tag {
+      position: absolute;
+      bottom: -5px;
+      right: -5px;
+      background: var(--river-red);
+      color: #fff;
+      font-weight: 900;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 2px solid var(--river-card);
+    }
+
+    .header-text h1 {
+      font-size: 20px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+    }
+
+    .header-text .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #f87171;
+      margin-bottom: 2px;
+    }
+
+    .header-text p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+
+    /* Estadio Interactivo */
+    .stadium-box {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 40px rgba(215, 25, 32, 0.25);
+      background: #0d1117;
+      user-select: none;
+    }
+
+    /* Cielo nocturno y reflectores del Monumental */
+    .stadium-stands {
+      position: relative;
+      height: 82px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.42) 0%, transparent 28%),
+        radial-gradient(circle at 82% 12%, rgba(255, 255, 255, 0.42) 0%, transparent 28%),
+        linear-gradient(180deg, #090a0f 0%, #1c1e26 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .crowd-dots {
+      position: absolute;
+      inset: 14px 8px 16px;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px),
+                        radial-gradient(rgba(215, 25, 32, 0.45) 1.5px, transparent 1.5px);
+      background-size: 14px 10px;
+      background-position: 0 0, 7px 5px;
+      opacity: 0.85;
+    }
+
+    .stadium-banner {
+      height: 14px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--river-red) 0px,
+        var(--river-red) 28px,
+        #ffffff 28px,
+        #ffffff 56px
+      );
+      border-top: 1px solid rgba(255,255,255,0.4);
+      border-bottom: 2px solid #ffffff;
+      z-index: 2;
+    }
+
+    /* Césped y área */
+    .pitch-area {
+      position: relative;
+      height: 310px;
+      background: repeating-linear-gradient(
+        0deg,
+        var(--pitch-green) 0px,
+        var(--pitch-green) 26px,
+        var(--pitch-light) 26px,
+        var(--pitch-light) 52px
+      );
+      overflow: hidden;
+    }
+
+    /* Líneas blancas de cancha */
+    .penalty-box-line {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      height: 225px;
+      border: 2.5px solid rgba(255, 255, 255, 0.72);
+      border-top: none;
+      pointer-events: none;
+    }
+
+    .six-yard-box-line {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 66%;
+      height: 112px;
+      border: 2.5px solid rgba(255, 255, 255, 0.72);
+      border-top: none;
+      pointer-events: none;
+    }
+
+    .penalty-spot {
+      position: absolute;
+      bottom: 44px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      pointer-events: none;
+    }
+
+    /* Arco grande y zonas clicables limpias */
+    .goal-frame {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 84%;
+      max-width: 340px;
+      height: 136px;
+      border: 6px solid #ffffff;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      background: rgba(0, 0, 0, 0.32);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      z-index: 5;
+      transition: transform 0.2s ease;
+    }
+
+    /* Red del arco */
+    .goal-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+      background-size: 14px 14px;
+      pointer-events: none;
+    }
+
+    .goal-frame.net-shake {
+      animation: netShake 0.45s ease;
+    }
+
+    @keyframes netShake {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      25% { transform: translateX(-48%) scale(1.03); }
+      50% { transform: translateX(-52%) scale(1.02); }
+      75% { transform: translateX(-49%) scale(1.01); }
+    }
+
+    .goal-zone {
+      position: relative;
+      z-index: 6;
+      cursor: pointer;
+      height: 100%;
+      transition: background 0.15s ease;
+    }
+
+    .goal-zone:hover, .goal-zone:active {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Arquero Tahiel animado dentro del arco */
+    .goalkeeper-wrapper {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 84px;
+      height: 104px;
+      z-index: 8;
+      pointer-events: none;
+      transition: left 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .goalkeeper-wrapper.idle-bob {
+      animation: keeperIdle 1.8s ease-in-out infinite;
+    }
+
+    @keyframes keeperIdle {
+      0%, 100% { transform: translateX(-50%) translateY(0px); }
+      50% { transform: translateX(-50%) translateY(-4px); }
+    }
+
+    .goalkeeper-wrapper.dive-left {
+      left: 20%;
+      transform: translateX(-50%) rotate(-26deg) translateY(6px);
+    }
+
+    .goalkeeper-wrapper.dive-right {
+      left: 80%;
+      transform: translateX(-50%) rotate(26deg) translateY(6px);
+    }
+
+    .goalkeeper-wrapper.save-center {
+      left: 50%;
+      transform: translateX(-50%) scale(1.12) translateY(-6px);
+    }
+
+    .keeper-speech {
+      position: absolute;
+      top: -28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      color: #111111;
+      border: 2px solid var(--river-red);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+      z-index: 12;
+    }
+
+    .keeper-speech::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 5px 0;
+      border-style: solid;
+      border-color: var(--river-red) transparent transparent;
+    }
+
+    .keeper-card {
+      position: relative;
+      width: 68px;
+      height: 84px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 3px solid var(--river-red);
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .keeper-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .keeper-label {
+      position: absolute;
+      bottom: 0;
+      inset-x: 0;
+      background: rgba(15, 16, 20, 0.88);
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 900;
+      text-align: center;
+      padding: 2px 0;
+      letter-spacing: 0.04em;
+    }
+
+    /* Guantes de arquero a los lados */
+    .glove {
+      position: absolute;
+      bottom: 34px;
+      width: 20px;
+      height: 22px;
+      background: #ffffff;
+      border: 2px solid var(--river-red);
+      border-radius: 8px;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+      z-index: 9;
+    }
+    .glove.left { left: -4px; transform: rotate(-18deg); }
+    .glove.right { right: -4px; transform: rotate(18deg); }
+
+    /* Pelota de fútbol */
+    .soccer-ball {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) scale(1);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #ffffff 0%, #e2e8f0 70%, #94a3b8 100%);
+      border: 2px solid #111827;
+      box-shadow: 0 10px 16px rgba(0, 0, 0, 0.55);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      transition:
+        left 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        bottom 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .soccer-ball.pulse-ball {
+      animation: ballPulse 1.5s infinite;
+    }
+
+    @keyframes ballPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.65), 0 10px 16px rgba(0,0,0,0.5); }
+      60% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0), 0 10px 16px rgba(0,0,0,0.5); }
+    }
+
+    /* Overlay de Golazo con texto legible de invitación (visible 3x más tiempo) */
+    .goal-celebration {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 11, 15, 0.92);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 18px;
+    }
+
+    .goal-celebration h2 {
+      font-size: 32px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 4px 18px rgba(215, 25, 32, 0.95);
+      letter-spacing: 0.03em;
+      margin-top: 4px;
+    }
+
+    .goal-celebration p.lead-invite {
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 13.5px;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .goal-invite-summary {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(250, 204, 21, 0.4);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 11.5px;
+      color: #f8fafc;
+      line-height: 1.45;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    /* Controles grandes de disparo */
+    .kick-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .kick-btn {
+      background: linear-gradient(180deg, #ef4444 0%, var(--river-red) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 13px 8px;
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(215, 25, 32, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .kick-btn:active {
+      transform: scale(0.95);
+    }
+
+    .kick-btn span.arrow {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .skip-link-wrap {
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    .skip-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+
+    /* ========================================= */
+    /* PANTALLA 2: TARJETA VIP DE CUMPLEAÑOS     */
+    /* ========================================= */
+    .invitation-screen {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .vip-hero-card {
+      background: linear-gradient(180deg, #1e2028 0%, #121318 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .vip-hero-body {
+      padding: 20px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .vip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(215, 25, 32, 0.22);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    /* Marco circular dorado y rojo para Tahiel */
+    .hero-photo-ring {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--river-red) 50%, #ffffff 100%);
+      box-shadow: 0 12px 30px rgba(215, 25, 32, 0.45);
+      margin-bottom: 14px;
+    }
+
+    .hero-photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #ffffff;
+      border: 3px solid #121318;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-photo-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .hero-number-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--river-red);
+      border: 3px solid #ffffff;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .vip-title {
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+
+    .vip-title span.red {
+      color: #ff474e;
+    }
+
+    .vip-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* Bloques de información */
+    .info-card {
+      background: var(--river-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-heading {
+      font-size: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-heading::before {
+      content: "";
+      width: 5px;
+      height: 18px;
+      border-radius: 99px;
+      background: var(--river-red);
+      display: inline-block;
+    }
+
+    .datetime-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .detail-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #f87171;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .location-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 13px;
+    }
+
+    .location-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .btn-maps {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-maps:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-maps:active {
+      transform: scale(0.97);
+    }
+
+    /* Actividades: Fútbol, Pileta, Comida */
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .activity-item.pool-card {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.22) 0%, rgba(14, 165, 233, 0.08) 100%);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .activity-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.09);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .activity-item h4 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .activity-item.pool-card h4 {
+      color: #7dd3fc;
+    }
+
+    .activity-item p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    /* Botón principal WhatsApp */
+    .btn-whatsapp {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 18px;
+      border: none;
+      background: linear-gradient(180deg, #22c55e 0%, var(--whatsapp) 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(22, 163, 74, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.15s ease;
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.97);
+    }
+
+    /* ========================================= */
+    /* MODALES (RSVP Y EDITAR DATOS / FOTO)      */
+    /* ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.84);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    @media (min-width: 520px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 450px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #181a20;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 19px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .form-input {
+      width: 100%;
+      background: #0e1015;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 12px;
+      padding: 11px 12px;
+      color: #ffffff;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--river-red);
+    }
+
+    .photo-upload-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px dashed rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .photo-preview-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #ffffff;
+      border: 2px solid var(--river-red);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .btn-primary-red {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--river-red);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .attend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .attend-btn {
+      padding: 11px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .attend-btn.active {
+      border-color: var(--river-red);
+      background: rgba(215, 25, 32, 0.25);
+      color: #ffffff;
+    }
+
+    /* Confeti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Toast */
+    #toastBox {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: #111318;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 70;
+      white-space: nowrap;
+    }
+
+    #toastBox.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Input oculto para subir foto real de Tahiel rápidamente -->
+  <input type="file" id="quickPhotoInput" accept="image/*" class="hidden" />
+
+  <!-- BARRA SUPERIOR -->
+  <header class="top-bar">
+    <div class="vip-pill">
+      <span class="dot-live"></span>
+      <span>PASE VIP • #<span class="display-age">10</span> <span class="display-name">TAHIEL</span></span>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="quickUploadBtn" class="btn-pill upload-highlight" title="Cargar la foto de Tahiel desde tu dispositivo">
+        📸 Foto real
+      </button>
+      <button type="button" id="openEditorBtn" class="btn-pill">
+        ⚙️ Editar datos / Foto
+      </button>
+    </div>
+  </header>
+
+  <main class="app-container">
+
+    <!-- =================================================== -->
+    <!-- PANTALLA 1: MINIJUEGO «PATEÁ EL PENAL A TAHIEL #10»  -->
+    <!-- =================================================== -->
+    <section id="gameScreen" class="game-screen fade-up">
+      <div class="header-card">
+        <div class="river-sash sash-strip"></div>
+        <div class="header-content">
+          <div class="avatar-badge river-sash">
+            <div class="avatar-inner" id="headerAvatarContainer"></div>
+            <span class="dorsal-tag">#<span class="display-age">10</span></span>
+          </div>
+          <div class="header-text">
+            <div class="kicker">⚽ Minijuego Monumental</div>
+            <h1>Pateá el penal a <span class="display-name">Tahiel</span></h1>
+            <p id="gameInstruction">¡Hacéle un gol a <strong class="display-name">Tahiel</strong> para desbloquear la fiesta y la pileta!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ESTADIO Y ARCO INTERACTIVO -->
+      <div class="stadium-box">
+        <div class="stadium-stands">
+          <div class="crowd-dots"></div>
+          <div class="stadium-banner"></div>
+        </div>
+
+        <div class="pitch-area">
+          <div class="penalty-box-line"></div>
+          <div class="six-yard-box-line"></div>
+          <div class="penalty-spot"></div>
+
+          <!-- ARCO CON 3 ZONAS TOCABLES SIN ETIQUETAS RESIDUALES -->
+          <div id="goalFrame" class="goal-frame">
+            <div class="goal-zone" data-zone="left" aria-label="Patear a la izquierda"></div>
+            <div class="goal-zone" data-zone="center" aria-label="Patear al centro"></div>
+            <div class="goal-zone" data-zone="right" aria-label="Patear a la derecha"></div>
+
+            <!-- ARQUERO TAHIEL ANIMADO -->
+            <div id="goalkeeperWrapper" class="goalkeeper-wrapper idle-bob">
+              <div id="keeperSpeech" class="keeper-speech">¡A ver si me hacés un gol!</div>
+              <div class="glove left"></div>
+              <div class="glove right"></div>
+              <div class="keeper-card">
+                <div id="keeperAvatarContainer" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+                <div class="keeper-label"><span class="display-name">TAHIEL</span> #<span class="display-age">10</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PELOTA DE FÚTBOL -->
+          <div id="soccerBall" class="soccer-ball pulse-ball" title="Tocá para patear">⚽</div>
+
+          <!-- PANTALLA DE CELEBRACIÓN AL METER GOL (3X MÁS TIEMPO EN PANTALLA) -->
+          <div id="goalCelebration" class="goal-celebration hidden">
+            <div style="font-size: 38px;">🏆🎉</div>
+            <h2>¡GOOOOLAZO!</h2>
+            <p class="lead-invite">¡<span class="display-name">Tahiel</span> cumple <span class="display-age">10</span> años y te invita a su fiesta de fútbol, pileta y comida!</p>
+            <div class="goal-invite-summary" id="goalInviteSummary">
+              📅 <strong>Horario:</strong> 12hs a 18hs<br />
+              📍 <strong>Lugar:</strong> Av. Eva Peron 10059 Villa San Luis<br />
+              🏊‍♂️ ¡Traé malla y toalla para la pileta!
+            </div>
+            <button type="button" id="goToCardNowBtn" class="btn-primary-red" style="margin-top: 12px; max-width: 240px;">
+              Ver invitación completa ➔
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 BOTONES GRANDES PARA PATEAR -->
+      <div class="kick-controls">
+        <button type="button" class="kick-btn" data-kick="left">
+          <span class="arrow">↖️</span>
+          <span>Patear a la<br>Izquierda</span>
+        </button>
+        <button type="button" class="kick-btn" data-kick="center">
+          <span class="arrow">⬆️</span>
+          <span>Patear al<br>Centro</span>
+        </button>
+        <button type="button" class="kick-btn" data-kick="right">
+          <span class="arrow">↗️</span>
+          <span>Patear a la<br>Derecha</span>
+        </button>
+      </div>
+
+      <div class="skip-link-wrap">
+        <button type="button" id="skipGameBtn" class="skip-link">
+          Saltar juego e ir directo a la invitación
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================== -->
+    <!-- PANTALLA 2: TARJETA VIP DE CUMPLEAÑOS (TAHIEL #10)  -->
+    <!-- =================================================== -->
+    <section id="invitationScreen" class="invitation-screen hidden fade-up">
+
+      <div class="vip-hero-card">
+        <div class="river-sash sash-strip"></div>
+        <div class="vip-hero-body">
+          <div class="vip-badge">🏆 Entrada VIP • River Plate &amp; Pileta</div>
+
+          <div class="hero-photo-ring">
+            <div class="hero-photo-inner" id="heroAvatarContainer"></div>
+            <div class="hero-number-badge">#<span class="display-age">10</span></div>
+          </div>
+
+          <h1 class="vip-title">
+            ¡<span class="display-name">TAHIEL</span> CUMPLE <span class="red"><span class="display-age">10</span> AÑOS</span>!
+          </h1>
+          <p class="vip-subtitle">
+            ¡Te espero para festejar a lo grande con fútbol, chapuzones en la pileta y comida rica!
+          </p>
+        </div>
+      </div>
+
+      <!-- FECHA, HORARIO Y LUGAR -->
+      <div class="info-card">
+        <h2 class="section-heading">¿Cuándo y Dónde?</h2>
+
+        <div class="datetime-grid">
+          <div class="detail-box">
+            <div class="detail-label">📅 Fecha</div>
+            <div class="detail-value" id="displayDate">12 de diciembre</div>
+          </div>
+          <div class="detail-box">
+            <div class="detail-label">⏰ Horario</div>
+            <div class="detail-value" id="displayTime">12hs a 18hs</div>
+          </div>
+        </div>
+
+        <div class="location-box">
+          <div class="detail-label">📍 Dirección del Festejo</div>
+          <div class="detail-value" id="displayLocation">Av. Eva Peron 10059 Villa San Luis</div>
+          <p class="location-note" id="displayLocationNote">¡Te esperamos para pasar un día inolvidable!</p>
+        </div>
+
+        <a
+          id="mapsLink"
+          href="https://www.google.com/maps/search/?api=1&query=Av.%20Eva%20Peron%2010059%20Villa%20San%20Luis"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-maps"
+        >
+          <span>🗺️</span>
+          <span id="mapsBtnLabel">Ver ubicación en Google Maps</span>
+        </a>
+      </div>
+
+      <!-- CRONOGRAMA DE ACTIVIDADES -->
+      <div class="info-card">
+        <h2 class="section-heading">Lo que vamos a disfrutar</h2>
+
+        <div class="activity-item">
+          <div class="activity-icon">⚽</div>
+          <div>
+            <h4>Torneo de Fútbol en cancha</h4>
+            <p>Traé tus zapatillas o botines para jugar el gran partido junto al capitán <strong class="display-name">Tahiel</strong>.</p>
+          </div>
+        </div>
+
+        <div class="activity-item pool-card">
+          <div class="activity-icon">🏊‍♂️</div>
+          <div>
+            <h4>Tarde de Pileta</h4>
+            <p><strong>¡No te olvides de traer malla, toalla y ojotas!</strong> (Y una muda de ropa seca).</p>
+          </div>
+        </div>
+
+        <div class="activity-item">
+          <div class="activity-icon">🍔</div>
+          <div>
+            <h4>Comida y Tercer Tiempo</h4>
+            <p>Algo rico para recargar energías entre partido y pileta, ¡y la torta para cantar el feliz cumple!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTÓN DIRECTO WHATSAPP DE MAURO -->
+      <button type="button" id="openRsvpBtn" class="btn-whatsapp">
+        <span>📲</span> Confirmar asistencia por WhatsApp
+      </button>
+
+      <div class="skip-link-wrap">
+        <button type="button" id="replayGameBtn" class="skip-link">
+          ⚽ Volver a patear el penal
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================== -->
+  <!-- MODAL 1: CONFIRMAR ASISTENCIA POR WHATSAPP          -->
+  <!-- =================================================== -->
+  <div id="rsvpModal" class="modal-backdrop hidden">
+    <div class="modal-panel fade-up">
+      <div class="river-sash sash-strip"></div>
+      <div class="modal-body">
+        <div class="modal-header">
+          <h3>Confirmar a Mauro</h3>
+          <button type="button" class="close-btn" data-close="rsvpModal">✕</button>
+        </div>
+
+        <div class="form-group">
+          <label for="guestNameInput">Nombre del invitado / familia</label>
+          <input type="text" id="guestNameInput" class="form-input" placeholder="Ej: Mateo y mamá (Laura)" />
+        </div>
+
+        <div class="form-group">
+          <label>¿Venís al cumple de <span class="display-name">Tahiel</span>?</label>
+          <div class="attend-grid">
+            <button type="button" id="attendYesBtn" class="attend-btn active">⚽ ¡Sí, voy!</button>
+            <button type="button" id="attendNoBtn" class="attend-btn">😢 No puedo ir</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="guestCommentInput">Comentario (opcional)</label>
+          <input type="text" id="guestCommentInput" class="form-input" placeholder="Ej: Llevamos malla y toalla" />
+        </div>
+
+        <button type="button" id="sendWhatsappBtn" class="btn-whatsapp">
+          <span>💬</span> Abrir WhatsApp de Mauro
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================== -->
+  <!-- MODAL 2: EDITAR DATOS Y FOTO REAL DE TAHIEL         -->
+  <!-- =================================================== -->
+  <div id="editorModal" class="modal-backdrop hidden">
+    <div class="modal-panel fade-up">
+      <div class="river-sash sash-strip"></div>
+      <div class="modal-body">
+        <div class="modal-header">
+          <h3>⚙️ Editar Datos y Foto</h3>
+          <button type="button" class="close-btn" data-close="editorModal">✕</button>
+        </div>
+
+        <!-- Selector de foto real -->
+        <div class="photo-upload-box">
+          <div class="photo-preview-thumb" id="editorPhotoPreview"></div>
+          <div style="flex:1;">
+            <div style="font-size:13px;font-weight:800;margin-bottom:4px;">Foto de Tahiel</div>
+            <label for="modalPhotoInput" class="btn-pill upload-highlight" style="display:inline-flex;cursor:pointer;">
+              📸 Elegir foto desde celular/PC
+            </label>
+            <input type="file" id="modalPhotoInput" accept="image/*" class="hidden" />
+            <div id="resetPhotoWrap" class="hidden" style="margin-top:4px;">
+              <button type="button" id="resetPhotoBtn" class="skip-link" style="padding:0;font-size:11px;">Usar avatar ilustrado</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="editNameInput">Nombre</label>
+            <input type="text" id="editNameInput" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label for="editAgeInput">Edad</label>
+            <input type="number" id="editAgeInput" class="form-input" min="1" max="99" />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="editDateInput">Fecha</label>
+            <input type="text" id="editDateInput" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label for="editTimeInput">Horario</label>
+            <input type="text" id="editTimeInput" class="form-input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editLocationInput">Dirección / Lugar</label>
+          <input type="text" id="editLocationInput" class="form-input" />
+        </div>
+
+        <div class="form-group">
+          <label for="editMapUrlInput">Link de Google Maps (opcional)</label>
+          <input type="url" id="editMapUrlInput" class="form-input" placeholder="https://maps.app.goo.gl/..." />
+        </div>
+
+        <div class="form-group">
+          <label for="editPhoneInput">WhatsApp Mauro (ej: 5491121653800)</label>
+          <input type="tel" id="editPhoneInput" class="form-input" placeholder="5491121653800" />
+        </div>
+
+        <button type="button" id="saveEditorBtn" class="btn-primary-red">
+          Guardar Cambios
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBox"></div>
+
+  <script>
+    // =========================================================
+    // 1. AVATAR SVG PERSONALIZADO DE TAHIEL (PELO RIZADO, ANTEOJOS AZULES, CAMISETA RIVER #10)
+    // =========================================================
+    const TAHIEL_SVG_AVATAR = `
+      <svg viewBox="0 0 200 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="stadiumSky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+        </defs>
+        <rect width="200" height="220" fill="url(#stadiumSky)"/>
+        <rect y="162" width="200" height="58" fill="#15803d"/>
+        <ellipse cx="100" cy="40" rx="85" ry="26" fill="#ffffff" opacity="0.12"/>
+
+        <path d="M42 220 C42 162, 62 146, 100 146 C138 146, 158 162, 158 220 Z" fill="#ffffff"/>
+        <path d="M44 166 L24 205 L44 214 L56 184 Z" fill="#ffffff"/>
+        <path d="M156 166 L176 205 L156 214 L144 184 Z" fill="#ffffff"/>
+        <line x1="29" y1="194" x2="46" y2="201" stroke="#D71920" stroke-width="3.5"/>
+        <line x1="171" y1="194" x2="154" y2="201" stroke="#D71920" stroke-width="3.5"/>
+
+        <polygon points="56,154 84,148 146,220 114,220" fill="#D71920"/>
+        <path d="M80 147 Q100 164 120 147" fill="none" stroke="#111111" stroke-width="4.5"/>
+
+        <path d="M116 162 L134 162 L132 178 L125 184 L118 178 Z" fill="#ffffff" stroke="#111111" stroke-width="1.8"/>
+        <line x1="118" y1="164" x2="132" y2="179" stroke="#D71920" stroke-width="3.5"/>
+
+        <rect x="88" y="126" width="24" height="24" rx="10" fill="#f7c8a5"/>
+
+        <g fill="#4a2c18">
+          <circle cx="56" cy="76" r="20"/>
+          <circle cx="144" cy="76" r="20"/>
+          <circle cx="62" cy="54" r="22"/>
+          <circle cx="138" cy="54" r="22"/>
+          <circle cx="84" cy="40" r="23"/>
+          <circle cx="116" cy="40" r="23"/>
+          <circle cx="100" cy="36" r="24"/>
+        </g>
+
+        <circle cx="57" cy="94" r="9" fill="#f2b88f"/>
+        <circle cx="143" cy="94" r="9" fill="#f2b88f"/>
+
+        <path d="M62 74 C62 52, 138 52, 138 74 L138 100 C138 126, 118 136, 100 136 C82 136, 62 126, 62 100 Z" fill="#fbd3b4"/>
+
+        <g fill="#5a361e">
+          <circle cx="66" cy="60" r="14"/>
+          <circle cx="83" cy="52" r="15"/>
+          <circle cx="102" cy="50" r="16"/>
+          <circle cx="121" cy="53" r="15"/>
+          <circle cx="135" cy="61" r="13"/>
+        </g>
+
+        <ellipse cx="75" cy="105" rx="7" ry="4" fill="#f472b6" opacity="0.35"/>
+        <ellipse cx="125" cy="105" rx="7" ry="4" fill="#f472b6" opacity="0.35"/>
+
+        <circle cx="82" cy="90" r="4.5" fill="#1e293b"/>
+        <circle cx="118" cy="90" r="4.5" fill="#1e293b"/>
+        <circle cx="83.5" cy="88.5" r="1.5" fill="#ffffff"/>
+        <circle cx="119.5" cy="88.5" r="1.5" fill="#ffffff"/>
+
+        <g fill="rgba(255,255,255,0.14)" stroke="#1d4ed8" stroke-width="4.2">
+          <rect x="65" y="78" width="31" height="22" rx="7"/>
+          <rect x="104" y="78" width="31" height="22" rx="7"/>
+        </g>
+        <line x1="96" y1="88" x2="104" y2="88" stroke="#1d4ed8" stroke-width="4.2"/>
+        <line x1="60" y1="86" x2="65" y2="86" stroke="#1d4ed8" stroke-width="3.5"/>
+        <line x1="135" y1="86" x2="140" y2="86" stroke="#1d4ed8" stroke-width="3.5"/>
+
+        <path d="M84 112 Q100 126 116 112 Z" fill="#ffffff" stroke="#b91c1c" stroke-width="2"/>
+      </svg>
+    `;
+
+    // =========================================================
+    // 2. ESTADO PRECARGADO CON LOS DATOS DE TAHIEL Y MAURO
+    // =========================================================
+    const STORAGE_KEY = "invitacion_tahiel_10_river_v5";
+
+    const DEFAULT_STATE = {
+      name: "Tahiel",
+      age: "10",
+      date: "12 de diciembre",
+      time: "12hs a 18hs",
+      location: "Av. Eva Peron 10059 Villa San Luis",
+      mapUrl: "",
+      contactName: "Mauro",
+      phone: "5491121653800",
+      photoDataUrl: "tahiel.jpeg",
+      attending: true
+    };
+
+    const state = { ...DEFAULT_STATE };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        Object.assign(state, JSON.parse(saved));
+      }
+    } catch (err) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast("⚠️ La foto es muy pesada para guardarse sola, pero ya está aplicada.");
+      }
+    }
+
+    function showToast(message) {
+      const box = document.getElementById("toastBox");
+      box.textContent = message;
+      box.classList.add("show");
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => {
+        box.classList.remove("show");
+      }, 2800);
+    }
+
+    function renderAllUI() {
+      const nameVal = state.name || "Tahiel";
+      const ageVal = state.age || "10";
+      const mapsUrl = getGoogleMapsUrl();
+
+      document.querySelectorAll(".display-name").forEach(el => {
+        el.textContent = nameVal;
+      });
+      document.querySelectorAll(".display-age").forEach(el => {
+        el.textContent = ageVal;
+      });
+
+      document.getElementById("displayDate").textContent = state.date;
+      document.getElementById("displayTime").textContent = state.time;
+      document.getElementById("displayLocation").textContent = state.location;
+
+      const mapsLinkEl = document.getElementById("mapsLink");
+      if (mapsLinkEl) {
+        mapsLinkEl.href = mapsUrl;
+      }
+
+      document.getElementById("goalInviteSummary").innerHTML =
+        `📅 <strong>Fecha:</strong> ${state.date} (${state.time})<br />` +
+        `📍 <strong>Lugar:</strong> ${state.location}<br />` +
+        `⚽ Fútbol, 🏊‍♂️ Pileta (¡traé malla y toalla!) y 🍔 Comida`;
+
+      const noteEl = document.getElementById("displayLocationNote");
+      const mapLabelEl = document.getElementById("mapsBtnLabel");
+      if (state.mapUrl && state.mapUrl.trim() !== "") {
+        noteEl.textContent = "Tocá el botón de abajo para abrir la ubicación exacta en Google Maps.";
+        mapLabelEl.textContent = "Abrir ubicación en Google Maps";
+      } else {
+        noteEl.textContent = "Av. Eva Peron 10059 Villa San Luis • ¡Te esperamos!";
+        mapLabelEl.textContent = "Buscar dirección en Google Maps";
+      }
+
+      const containers = [
+        "headerAvatarContainer",
+        "keeperAvatarContainer",
+        "heroAvatarContainer",
+        "editorPhotoPreview"
+      ];
+
+      containers.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (state.photoDataUrl) {
+          el.innerHTML = `<img src="${state.photoDataUrl}" alt="Foto de ${nameVal}" />`;
+        } else {
+          el.innerHTML = TAHIEL_SVG_AVATAR;
+        }
+      });
+
+      const resetWrap = document.getElementById("resetPhotoWrap");
+      if (state.photoDataUrl) {
+        resetWrap.classList.remove("hidden");
+      } else {
+        resetWrap.classList.add("hidden");
+      }
+    }
+
+    function handlePhotoFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const img = new Image();
+        img.onload = function () {
+          const maxSide = 650;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            if (w > h) {
+              h = Math.round((h * maxSide) / w);
+              w = maxSide;
+            } else {
+              w = Math.round((w * maxSide) / h);
+              h = maxSide;
+            }
+          }
+          const tempCanvas = document.createElement("canvas");
+          tempCanvas.width = w;
+          tempCanvas.height = h;
+          const tCtx = tempCanvas.getContext("2d");
+          tCtx.drawImage(img, 0, 0, w, h);
+          state.photoDataUrl = tempCanvas.toDataURL("image/jpeg", 0.85);
+          saveState();
+          renderAllUI();
+          showToast("📸 ¡Foto de " + state.name + " cargada en la invitación!");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("quickUploadBtn").addEventListener("click", () => {
+      document.getElementById("quickPhotoInput").click();
+    });
+    document.getElementById("quickPhotoInput").addEventListener("change", (e) => {
+      handlePhotoFile(e.target.files[0]);
+    });
+    document.getElementById("modalPhotoInput").addEventListener("change", (e) => {
+      handlePhotoFile(e.target.files[0]);
+    });
+    document.getElementById("resetPhotoBtn").addEventListener("click", () => {
+      state.photoDataUrl = "";
+      saveState();
+      renderAllUI();
+      showToast("🎨 Avatar ilustrado restaurado");
+    });
+
+    // =========================================================
+    // 3. LÓGICA DEL MINIJUEGO «PATEÁ EL PENAL A TAHIEL #10»
+    // =========================================================
+    let isShooting = false;
+    let gameWon = false;
+    let autoTransitionTimer = null;
+
+    const ballEl = document.getElementById("soccerBall");
+    const keeperEl = document.getElementById("goalkeeperWrapper");
+    const speechEl = document.getElementById("keeperSpeech");
+    const goalFrameEl = document.getElementById("goalFrame");
+    const celebrationEl = document.getElementById("goalCelebration");
+
+    function resetPenaltyPositions() {
+      isShooting = false;
+      ballEl.style.left = "50%";
+      ballEl.style.bottom = "32px";
+      ballEl.style.transform = "translateX(-50%) scale(1) rotate(0deg)";
+      ballEl.classList.add("pulse-ball");
+
+      keeperEl.className = "goalkeeper-wrapper idle-bob";
+      speechEl.textContent = "¡A ver si me hacés un gol!";
+    }
+
+    function shootPenalty(direction) {
+      if (isShooting || gameWon) return;
+      isShooting = true;
+      ballEl.classList.remove("pulse-ball");
+      keeperEl.classList.remove("idle-bob");
+
+      if (direction === "center") {
+        ballEl.style.left = "50%";
+        ballEl.style.bottom = "198px";
+        ballEl.style.transform = "translateX(-50%) scale(0.72) rotate(360deg)";
+
+        keeperEl.classList.add("save-center");
+        speechEl.textContent = "¡Atajadón! Probá a un palo";
+        document.getElementById("gameInstruction").innerHTML =
+          `🧤 <strong>¡La atajó ${state.name}!</strong> Probá patear a un costado para entrar.`;
+
+        setTimeout(() => {
+          resetPenaltyPositions();
+        }, 1650);
+
+      } else {
+        gameWon = true;
+        const isLeft = direction === "left";
+
+        ballEl.style.left = isLeft ? "22%" : "78%";
+        ballEl.style.bottom = "236px";
+        ballEl.style.transform = `translateX(-50%) scale(0.65) rotate(${isLeft ? -540 : 540}deg)`;
+
+        keeperEl.classList.add(isLeft ? "dive-right" : "dive-left");
+
+        setTimeout(() => {
+          goalFrameEl.classList.add("net-shake");
+          speechEl.textContent = "¡GOLAZO! ¡Pasá a mi fiesta!";
+          launchConfetti();
+        }, 320);
+
+        setTimeout(() => {
+          celebrationEl.classList.remove("hidden");
+        }, 650);
+
+        // 3 veces más tiempo visible (5700 ms en lugar de 1900 ms) para leer toda la invitación con calma
+        autoTransitionTimer = setTimeout(() => {
+          showInvitationScreen();
+        }, 5700);
+      }
+    }
+
+    document.querySelectorAll("[data-kick]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        shootPenalty(btn.dataset.kick);
+      });
+    });
+
+    document.querySelectorAll("[data-zone]").forEach(zone => {
+      zone.addEventListener("click", () => {
+        shootPenalty(zone.dataset.zone);
+      });
+    });
+
+    ballEl.addEventListener("click", () => {
+      shootPenalty(Math.random() > 0.5 ? "left" : "right");
+    });
+
+    function showInvitationScreen() {
+      clearTimeout(autoTransitionTimer);
+      document.getElementById("gameScreen").classList.add("hidden");
+      const inv = document.getElementById("invitationScreen");
+      inv.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("goToCardNowBtn").addEventListener("click", showInvitationScreen);
+    document.getElementById("skipGameBtn").addEventListener("click", showInvitationScreen);
+
+    document.getElementById("replayGameBtn").addEventListener("click", () => {
+      clearTimeout(autoTransitionTimer);
+      gameWon = false;
+      celebrationEl.classList.add("hidden");
+      goalFrameEl.classList.remove("net-shake");
+      document.getElementById("gameInstruction").innerHTML =
+        `¡Hacéle un gol a <strong>${state.name}</strong> para desbloquear la fiesta y la pileta!`;
+      resetPenaltyPositions();
+
+      document.getElementById("invitationScreen").classList.add("hidden");
+      document.getElementById("gameScreen").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // =========================================================
+    // 4. CONFETI FESTIVO ROJO Y BLANCO
+    // =========================================================
+    function launchConfetti() {
+      const canvas = document.getElementById("confettiCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#D71920", "#FFFFFF", "#F59E0B", "#111111"];
+      const pieces = Array.from({ length: 100 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * canvas.height * 0.4,
+        w: 7 + Math.random() * 6,
+        h: 10 + Math.random() * 7,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 3 + Math.random() * 4.5,
+        vx: -2 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vRot: -6 + Math.random() * 12
+      }));
+
+      let frames = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 180) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateConfetti();
+    }
+
+    // =========================================================
+    // 5. MODALES DE WHATSAPP (MAURO) Y EDICIÓN DE DATOS
+    // =========================================================
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+    }
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    function getGoogleMapsUrl() {
+      const customUrl = (state.mapUrl || "").trim();
+      if (customUrl) {
+        if (/^https?:\/\//i.test(customUrl)) {
+          return customUrl;
+        }
+        return `https://${customUrl}`;
+      }
+      const cleanAddress = (state.location || "Av. Eva Peron 10059 Villa San Luis").trim();
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(cleanAddress)}`;
+    }
+
+    document.getElementById("openRsvpBtn").addEventListener("click", () => {
+      openModal("rsvpModal");
+    });
+
+    const yesBtn = document.getElementById("attendYesBtn");
+    const noBtn = document.getElementById("attendNoBtn");
+
+    yesBtn.addEventListener("click", () => {
+      state.attending = true;
+      yesBtn.classList.add("active");
+      noBtn.classList.remove("active");
+    });
+
+    noBtn.addEventListener("click", () => {
+      state.attending = false;
+      noBtn.classList.add("active");
+      yesBtn.classList.remove("active");
+    });
+
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
+      const guestName = document.getElementById("guestNameInput").value.trim() || "Un invitado";
+      const comment = document.getElementById("guestCommentInput").value.trim();
+
+      const headerLine = state.attending
+        ? `¡Hola Mauro! Confirmo que *SÍ asistimos* al cumple de *${state.name}* (${state.age} años) ⚽🏊‍♂️`
+        : `¡Hola Mauro! Lamentablemente *no vamos a poder ir* al cumple de *${state.name}* (${state.age} años), ¡pero le mandamos un abrazo enorme! 🎂`;
+
+      let msg = `${headerLine}\n👤 *Invitado:* ${guestName}\n⏰ *Horario:* ${state.time}\n📍 *Lugar:* ${state.location}`;
+      if (comment) {
+        msg += `\n📝 *Comentario:* ${comment}`;
+      }
+
+      const cleanPhone = (state.phone || "5491121653800").replace(/\D/g, "");
+      const encoded = encodeURIComponent(msg);
+      const url = `https://wa.me/${cleanPhone}?text=${encoded}`;
+
+      window.open(url, "_blank", "noopener");
+      closeModal("rsvpModal");
+    });
+
+    document.getElementById("openEditorBtn").addEventListener("click", () => {
+      document.getElementById("editNameInput").value = state.name;
+      document.getElementById("editAgeInput").value = state.age;
+      document.getElementById("editDateInput").value = state.date;
+      document.getElementById("editTimeInput").value = state.time;
+      document.getElementById("editLocationInput").value = state.location;
+      document.getElementById("editMapUrlInput").value = state.mapUrl;
+      document.getElementById("editPhoneInput").value = state.phone;
+      openModal("editorModal");
+    });
+
+    document.getElementById("saveEditorBtn").addEventListener("click", () => {
+      state.name = document.getElementById("editNameInput").value.trim() || "Tahiel";
+      state.age = document.getElementById("editAgeInput").value.trim() || "10";
+      state.date = document.getElementById("editDateInput").value.trim() || "12 de diciembre";
+      state.time = document.getElementById("editTimeInput").value.trim() || "12hs a 18hs";
+      state.location = document.getElementById("editLocationInput").value.trim() || "Av. Eva Peron 10059 Villa San Luis";
+      state.mapUrl = document.getElementById("editMapUrlInput").value.trim();
+      state.phone = document.getElementById("editPhoneInput").value.trim() || "5491121653800";
+
+      saveState();
+      renderAllUI();
+      closeModal("editorModal");
+      showToast("✅ ¡Datos guardados en la invitación de " + state.name + "!");
+    });
+
+    renderAllUI();
+  </script>
+</body>
+</html>
